@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-const BIBTEX = `@inproceedings{patel2026clothseg,
+const BIBTEX = `@inproceedings{kanna2026clothseg,
   title     = {Fine-Grained Semantic Clothing Segmentation and Visual Similarity Retrieval with SegFormer-B2 and Self-Supervised DINOv2},
-  author    = {Patel, Rikesh},
+  author    = {R. Rikesh Kanna and S. Nithya},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Demonstrations},
   year      = {2026},
   pages     = {1--8}

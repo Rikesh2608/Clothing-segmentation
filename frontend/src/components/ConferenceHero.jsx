@@ -14,7 +14,7 @@ export default function ConferenceHero({ healthData }) {
         </h1>
 
         <div className="conf-hero__authors">
-          <span className="author-name">Rikesh Patel</span>
+          <span className="author-name">Rikesh Kanna</span>
           <span className="author-separator">•</span>
           <span className="author-affiliation">Vision &amp; Multimodal Learning Systems Lab</span>
         </div>
