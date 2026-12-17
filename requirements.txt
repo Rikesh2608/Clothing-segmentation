@@ -1,0 +1,45 @@
+# ============================================================
+# Clothing Segmentation + Retrieval
+# Python: 3.11.x
+# Target: Local inference / development
+# ============================================================
+
+# -------------------------
+# Deep Learning
+# -------------------------
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.46.3
+
+# -------------------------
+# Image / Data Processing
+# -------------------------
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+
+# Keep Albumentations on 1.x.
+# Avoids albucore/stringzilla dependency problems.
+# albumentations==1.4.24
+pycocotools==2.0.8
+
+# -------------------------
+# Configuration / Utilities
+# -------------------------
+PyYAML==6.0.2
+tqdm==4.67.1
+matplotlib==3.9.4
+
+# -------------------------
+# Retrieval
+# -------------------------
+faiss-cpu==1.9.0.post1
+
+# -------------------------
+# Flask Backend
+# -------------------------
+Flask==3.1.0
+flask-cors==5.0.0
+Werkzeug==3.1.3

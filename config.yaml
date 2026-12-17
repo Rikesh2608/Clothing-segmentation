@@ -1,0 +1,99 @@
+# =============================================================================
+# clothing-segmentation-retrieval :: config.yaml
+# Single source of truth for dataset, model, training and hardware settings.
+# Every script in this repo loads this file via src/utils/config.py.
+# =============================================================================
+
+seed: 42
+
+paths:
+  # Root of the raw iMaterialist Fashion 2020 / FGVC7 dataset.
+  # On Kaggle this is typically something like:
+  #   /kaggle/input/imaterialist-fashion-2020-fgvc7
+  # Override with --dataset_root on the CLI or the DATASET_ROOT env var.
+  dataset_root: data
+  train_csv: train.csv
+  label_descriptions: label_descriptions.json
+  train_images_dir: train
+
+  # Where prepared/processed data is written. On Kaggle use /kaggle/working/data
+  processed_root: data
+  images_dir: data/images
+  masks_dir: data/masks
+  splits_dir: data/splits
+
+  checkpoints_dir: checkpoints
+  outputs_dir: outputs
+  logs_dir: outputs/logs
+
+dataset:
+  image_size: 512          # one of: 384, 512, 640 (512 is the default)
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  # If true, only the top-level `category` label from label_descriptions.json
+  # is used as the class id (recommended: fine-grained categories, NOT
+  # collapsed to background/person/clothing). Attributes are ignored for
+  # segmentation purposes in Phase 1.
+  ignore_index: 255
+  num_classes: AUTO        # resolved at runtime from label_descriptions.json
+
+augmentation:
+  horizontal_flip_p: 0.5
+  random_resize_crop: true
+  random_resize_crop_scale: [0.8, 1.0]
+  rotation_limit_deg: 10
+  brightness_contrast_p: 0.3
+  color_jitter_p: 0.2
+  gaussian_noise_p: 0.1
+
+dataloader:
+  batch_size: 4
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+
+model:
+  name: segformer-b2
+  pretrained_checkpoint: nvidia/segformer-b2-finetuned-ade-512-512
+  # ^ used only to initialize the SegFormer-B2 backbone weights; the
+  # classification head is re-initialized to num_classes for this dataset.
+
+loss:
+  ce_weight: 1.0
+  dice_weight: 1.0        # lambda in: Loss = CE + lambda * Dice
+  use_class_weights: false
+
+optimizer:
+  name: adamw
+  learning_rate: 0.00006
+  weight_decay: 0.01
+  gradient_clip: 1.0
+
+scheduler:
+  name: polynomial          # polynomial | cosine
+  warmup_epochs: 2
+  power: 1.0                # used when name == polynomial
+
+training:
+  epochs: 40
+  mixed_precision: true
+  gradient_accumulation_steps: 2
+  early_stopping_patience: 8
+  log_every_n_steps: 20
+  save_every_n_epochs: 5
+
+hardware:
+  distributed: true         # use DDP automatically when >1 GPU is visible
+  num_workers: 4
+
+retrieval:
+  model: dinov2_vits14
+  image_size: 224            # must be divisible by 14 (ViT-S/14 patch size)
+  batch_size: 32
+  top_k: 5
+  normalize_embeddings: true
+  category_filter: true
+  index_type: IndexFlatIP    # embeddings are L2-normalized -> IP == cosine sim
+  crop_padding: 12
+  min_crop_area_px: 400

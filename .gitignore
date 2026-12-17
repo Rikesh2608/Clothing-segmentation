@@ -1,0 +1,115 @@
+# =============================================================================
+# Python environments, caches & bytecode
+# =============================================================================
+.venv/
+.venv311/
+venv/
+env/
+backend/.venv311/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+
+# =============================================================================
+# Node / Frontend build & environment files
+# =============================================================================
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+*.log
+npm-debug.log*
+
+# =============================================================================
+# Large model checkpoints, FAISS embeddings & dataset binaries
+# (Excluded due to GitHub file size limits; see README.md to restore/rebuild)
+# =============================================================================
+checkpoints/
+embeddings/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.index
+
+# Keep data/label_descriptions.json (38 KB, required at startup); ignore raw/processed dataset
+data/*
+!data/label_descriptions.json
+
+# =============================================================================
+# Backend runtime-generated & catalog symlink directories
+# =============================================================================
+backend/static/catalog
+backend/static/catalog/
+backend/static/catalog-original
+backend/static/catalog-original/
+backend/static/generated/
+
+# =============================================================================
+# Paper / presentation / scratch formatting artifacts (excluded from code repo)
+# =============================================================================
+paper/
+extracted_images/
+new_report.pptx
+test.jpg
+
+# Root-level scratch paper inspection/formatting scripts & text dumps
+/all_paragraphs_review2.txt
+/check_img_info.py
+/create_mapping.py
+/dump_paper_details.py
+/dump_p_ref.py
+/find_actual_drawings.py
+/find_breaks.py
+/find_images.py
+/find_table_positions.py
+/fix_formatting_100_perfect.py
+/generate_review3_exact.py
+/inspect_*.py
+/inventory.py
+/list_all_column_breaks.py
+/list_headings.py
+/paper_dump.txt
+/paragraphs_structure.json
+/paragraph_mapping_plan.txt
+/project_tree.txt
+/p_ref.txt
+/read_structure.py
+/review2_full_inventory.txt
+/save_images.py
+/tables_dump.txt
+/test_*.py
+/verify_fixed_doc.py
+/verify_generated_paper.py
+/view_*.py
+
+# Script-level scratch paper/DOCX utilities (keep ML pipeline scripts)
+/scripts/build_ieee_paper.py
+/scripts/capture_website.js
+/scripts/check_mixed_runs.py
+/scripts/compare_detailed.py
+/scripts/compare_xml.py
+/scripts/export_to_pdf.ps1
+/scripts/generate_architecture_diagram.py
+/scripts/generate_evaluation_figures.py
+/scripts/inspect_*.py
+/scripts/map_template.py
+/scripts/test_*.py
+
+# =============================================================================
+# OS / IDE metadata
+# =============================================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

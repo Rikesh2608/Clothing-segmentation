@@ -1,0 +1,31 @@
+name: clothing-segmentation-retrieval
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch>=2.1.0
+      - torchvision>=0.16.0
+      - transformers>=4.40.0
+      - opencv-python-headless>=4.9.0
+      - Pillow>=10.0.0
+      - numpy>=1.26.0
+      - pandas>=2.1.0
+      - scikit-learn>=1.3.0
+      - albumentations>=1.4.0
+      - pycocotools>=2.0.7
+      - PyYAML>=6.0
+      - tqdm>=4.66.0
+      - matplotlib>=3.8.0
+      - faiss-cpu>=1.7.4
+      - Flask>=3.0.0
+      - flask-cors>=4.0.0
+      - Werkzeug>=3.0.0
+# Prefer `pip install -r requirements.txt` in a plain venv unless you
+# specifically need conda-managed CUDA/cuDNN — on Kaggle, PyTorch and CUDA
+# are already provided by the base image and requirements.txt alone is
+# sufficient (this file is provided for local/conda users).
